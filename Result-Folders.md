@@ -19,7 +19,7 @@ After the measurement, `$project_peass` will contain two important folders:
 
 ## getchanges step
 
-After `getChanges`, the `results` folder will contain a file named `changes_$project.json`, which contains all changes measured in this version. Additionally, in statistics, the results of the measurements will be saved. If you expected a change and it is not in the changes-file, you should look there. Typical reasons for not finding changes are that the change has not been measured (than it will not be in the statistics-file) or that it has been measured, but the statistical properties are not as expected (in this case, you'll find it in the statistics-file; if e.g. standard deviation is too high, consider higher VM invokation count). 
+After `getChanges`, the `results` folder will contain a file named `changes_$project.json`, which contains all changes measured in this version. Additionally, in the folder `statistics`, the results of the measurements will be saved in a JSON-file. If you expected a change and it is not in the changes-file, you should look there. Typical reasons for not finding changes are that the change has not been measured (than it will not be in the `statistics`-file) or that it has been measured, but the statistical properties are not as expected (in this case, you'll find it in the `statistics`-file; if e.g. standard deviation is too high, consider higher VM invokation count). 
 
 ## visualizerca step
 
