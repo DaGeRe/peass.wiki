@@ -1,5 +1,7 @@
 When executing peass, each step creates result folders containing all result data. Some of the results are intended to be used by the end user and others are more debug outputs to find errors in the peass process. In the following, the outputs are documented. $project is the name of your project folder.
 
+# Steps
+
 ## select step
 
 After select, the following files will be present:
@@ -22,3 +24,7 @@ After `getChanges`, the `results` folder will contain a file named `changes_$pro
 ## visualizerca step
 
 After `visualizerca`, the `results`-folder will contain a folder for each version of your project with HTML files for each executed test in this version. By opening it, you can visualize the call tree and the measured performance values.
+
+# Debugging
+
+In case you do not find files in the folders you expect them, or you want a deeper understanding of which (temporary) files are created, have a look at `de.peass.dependency.PeASSFolders` or `de.peass.dependency.CauseSearchFolders`. 
