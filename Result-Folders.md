@@ -8,7 +8,7 @@ After select, the following files will be present:
 - `deps_$project.json`: the changes selected by static analysis
 - `execute_$project.json`: the changes selected by trace analysis
 - `temp_$project`: temporary dependency files which are created after analyzing part of the project (mainly for debugging purposes)
-- `views_$project`: diffs if the traces of the execution
+- `views_$project`: diffs of the traces of the execution
 - `properties_$project`: methods and method diffs for each method called by a selected test in the version. This folder is necessary for adding the code to the visualization.
 
 ## measure step
