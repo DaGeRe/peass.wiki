@@ -32,7 +32,7 @@ If you only want to measure on test, you can add `-test $testcase`, in our examp
 
 To identify performance changes, call
 
-`./peass getchanges -data ../peass-demo/demo-project_peass/ -dependencyfile results/deps_$project.json`
+`./peass getchanges -data ../projects/commons-fileupload_peass/ -executionfile results/execute_$project.json`
 
 This will create a file named `results/changes_$project.json`, which tells you which performance change have been measured in the current version. 
 
