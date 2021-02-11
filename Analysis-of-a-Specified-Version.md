@@ -26,7 +26,7 @@ To measure the performance of the tests in your version, call
 
 with setting the right folder and the right executionfile name for your use case.
 
-For choosing the right parameters, see choosing measurement parameters. Note that there should be less or idealy no load on the same system, since parallel processes might influence the performance of your measurement. This process may take several hours (especially if configured inefficiently).
+For choosing the right parameters, see [Configuration-of-Measurement-Processes](https://github.com/DaGeRe/peass/wiki/Configuration-of-Measurement-Processes). Note that there should be less or idealy no load on the same system, since parallel processes might influence the performance of your measurement. This process may take several hours (especially if configured inefficiently).
 
 If you only want to measure on test, you can add `-test $testcase`, in our example `-test org.apache.commons.fileupload.ServletFileUploadTest#testFileUpload`.
 
