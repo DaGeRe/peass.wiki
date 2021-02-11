@@ -1,4 +1,4 @@
-Welcome to the peass wiki!
+Welcome to the Peass wiki!
 
 The peass wiki is aimed to document features of peass which are not already documented in the README or the code itself.
 
