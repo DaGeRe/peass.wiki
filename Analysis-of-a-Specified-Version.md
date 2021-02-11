@@ -14,9 +14,9 @@ Install [Peass](https://github.com/DaGeRe/peass) like described in the README an
 
 To execute the regression test selection, execute
 
-`./peass select -folder ../projects/commons-fileupload -startversion fdf011a5f9a15826771b19cdd6795b247b0bc3e4 -endversion 4ed6e923cb2033272fcb993978d69e325990a5aa -threads 4`
+`./peass select -folder ../projects/commons-fileupload -startversion fdf011a5f9a15826771b19cdd6795b247b0bc3e4 -endversion 4ed6e923cb2033272fcb993978d69e325990a5aa`
 
-This is likely to take some time. If you have a processor with many available threads and many versions, consider increasing the thread count. Afterwards, the file `results/execute_$project.json` will create all test methods that should be measured.
+This is likely to take some time. Afterwards, the file `results/execute_$project.json` will create all test methods that should be measured.
 
 # Measurement
 
