@@ -26,7 +26,7 @@ For the measurement of JUnit 4 tests, the following order is currently applied:
  * `@AfterNoMeasurement` is executed
 * `@AfterClass` is executed
 
-Since peass automatically transforms your tests, `@BeforeNoMeasurement` and `@AfterNoMeasurement` will most likely not be present in your code.
+Since Peass automatically transforms your tests, `@BeforeNoMeasurement` and `@AfterNoMeasurement` will most likely not be present in your code.
 
 # Sample Configuration
 
