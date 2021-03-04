@@ -19,9 +19,9 @@ For the measurement of JUnit 4 tests, the following order is currently applied:
  * `@BeforeNoMeasurement` is executed
  * Repetition start time is recorded
  * For each repetition
-   * @Before is executed
+   * `@Before` is executed
    * Test method itself is executed
-   * @After is executed
+   * `@After` is executed
  * Repetition end time is recorded
  * `@AfterNoMeasurement` is executed
 * `@AfterClass` is executed
