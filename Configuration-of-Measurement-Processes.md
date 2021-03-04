@@ -13,6 +13,21 @@ Since the time function introduces noise and is time-consuming itself, Peass exe
 
 This is repeated `vms` times for both versions.
 
+For the measurement of JUnit 4 tests, the following order is currently applied:
+* `@BeforeClass` methods are called
+* For each iteration:
+ * `@BeforeNoMeasurement` is executed
+ * Repetition start time is recorded
+ * For each repetition
+   * @Before is executed
+   * Test method itself is executed
+   * @After is executed
+ * Repetition end time is recorded
+ * `@AfterNoMeasurement` is executed
+* `@AfterClass` is executed
+
+Since peass automatically transforms your tests, `@BeforeNoMeasurement` and `@AfterNoMeasurement` will most likely not be present in your code.
+
 # Sample Configuration
 
 By definition of artificial workload pairs (e.g. creation and addition of 300/(300+d) integers, reservation of 20/20+d blocks), we evaluated when a performance change can be measured. The summary of our results is: A Performance change can be measured if the relative change is at least half of the standard deviation of the VM measurements. The standard deviation of the VM measurements may be decreased by increasing warmup and iterations inside a VM. Depending on the relation between relative change that should be (at least) measured and standard deviation of the measurements, more or less VM executions are needed. Some practitioners recommend to use at least 30 VM starts; to measure a performance change of 0,3% (e.g. the change between 300 and 301 additions), 400 VMs, 5 iterations and warmup iterations and 100 000 repetitions are required. 
