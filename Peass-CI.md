@@ -32,7 +32,25 @@ pipeline {
 }
 ```
 
-Afterwards, restart your jenkins (by visiting `/restart` on your installation).
+Afterwards, you need to restart your Jenkins. This can be done manually by visiting `/restart` on your installation. If you do this more often, you can also add the following stage to your pipeline:
+
+```
+        stage('restart') {
+            steps{
+                script {
+                    jenkins.model.Jenkins.instance.safeRestart()
+                }
+            }
+        }
+```
+
+This requires setting the following script approvals in Jenkins:
+```
+method jenkins.model.Jenkins safeRestart
+staticMethod jenkins.model.Jenkins getInstance
+```
+
+In order to add them, you need to execute your job (which will fail), go to the log of your job and approve the signatures. Since you need to approve these two signatures, you need to run your job twice (and allow one new signature after each failed call).
 
 The pipeline needs to remove the plugin before installing the new version, because Jenkins will otherwise extract the `hpi` file partially. Due to this fact, Peass-CI will only be usable after the restart (also the old plugin version will not work anymore). If you prefer to keep the old version, you could remove the `rm` and the `cp` step from the pipeline, download the built peass-ci.hpi and upload it via the Jenkins web interface.
 
