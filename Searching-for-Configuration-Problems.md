@@ -10,16 +10,44 @@ For every executed method, an entry is written to the Kieker writer queue and th
 
 If this error occurs, you will find something like
 
-`
+```
     10:44:01.116 [Test worker] DEBUG de.dagere.kopeme.kieker.KoPeMeKiekerSupport:104 - Queue size: 9999999
     10:44:02.333 [Test worker] DEBUG de.dagere.kopeme.kieker.KoPeMeKiekerSupport:104 - Queue size: 9999145
     10:44:03.386 [Test worker] DEBUG de.dagere.kopeme.kieker.KoPeMeKiekerSupport:104 - Queue size: 10000000
     10:44:04.500 [Test worker] DEBUG de.dagere.kopeme.kieker.KoPeMeKiekerSupport:104 - Queue size: 9999999
     10:44:05.865 [Test worker] DEBUG de.dagere.kopeme.kieker.KoPeMeKiekerSupport:104 - Queue size: 9999384
     10:44:07.167 [Test worker] DEBUG de.dagere.kopeme.kieker.KoPeMeKiekerSupport:112 - Final queue size: 9997446
-`
+```
 
-in your tests log. If the `Final queue size` is above 0, please consider increasing `kiekerWaitTime` or reducing the size of your test case. Additionally, if your queue size hits the maximum queue size, consider increasing `kiekerQueueSize`.
+in your tests log. If the `Final queue size` is above 0, it is very likely that traces are unreadable.
+
+There are two possible solutions for this problem:
+1. Use `onlyOneCallRecording`, so every method call will be recorded only once in the trace. While you loose some information, e.g. order of method calls, you gain the ability to analyse bit test cases without problems. This is the recommended solution.
+2. If you want to obtain and analyze the whole trace, you can use three measures (which, unfortunately, can not guarantee that you can analyze the whole trace and might be RAM/hard-disk-space intensive):
+* Consider increasing `kiekerWaitTime` or reducing the size of your test case. 
+* If your queue size hits the maximum queue size, consider increasing `kiekerQueueSize`. 
+* If your test only contains a few method calls that are repeated often, exclude them using `excludeForTracing`.
+
+## Traces are too big
+
+If your traces are too big, the logs may contain output like:
+
+```
+java.lang.NegativeArraySizeException: -1283060894
+	at java.base/java.lang.StringCoding.encodeUTF8(StringCoding.java:904)
+	at java.base/java.lang.StringCoding.encode(StringCoding.java:502)
+	at java.base/java.lang.String.getBytes(String.java:981)
+	at de.dagere.peass.dependency.traces.TraceWriter.writeTraces(TraceWriter.java:54)
+	at de.dagere.peass.dependency.traces.TraceWriter.writeTrace(TraceWriter.java:38)
+	at de.dagere.peass.dependency.traces.OneTraceGenerator.writeTrace(OneTraceGenerator.java:111)
+	at de.dagere.peass.dependency.traces.OneTraceGenerator.generateTraceFiles(OneTraceGenerator.java:104)
+	at de.dagere.peass.dependency.traces.OneTraceGenerator.generateTrace(OneTraceGenerator.java:59)
+	at de.dagere.peass.dependency.reader.TraceViewGenerator.generateViews(TraceViewGenerator.java:58)
+	at de.dagere.peass.dependency.reader.DependencyReader.generateInitialViews(DependencyReader.java:366)
+	at de.dagere.peass.dependency.reader.DependencyReader.readInitialVersion(DependencyReader.java:354)
+```
+
+Since you reached the maximum size of a trace that can be contained in a `String`, the recommended fix is to set `onlyOneCallRecording` to true.
 
 # Measurement Executes my Test Unsuccessfully
 
