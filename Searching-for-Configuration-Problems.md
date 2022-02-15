@@ -49,6 +49,20 @@ java.lang.NegativeArraySizeException: -1283060894
 
 Since you reached the maximum size of a trace that can be contained in a `String`, the recommended fix is to set `onlyOneCallRecording` to true.
 
+## Process Count Cannot be Printed
+
+Your logs may contain the following output:
+
+```
+java.lang.NumberFormatException: For input string: "bash: line 1: ps: command not found0"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:65)
+	at java.base/java.lang.Integer.parseInt(Integer.java:652)
+	at java.base/java.lang.Integer.parseInt(Integer.java:770)
+	at de.dagere.peass.execution.processutils.ProcessBuilderHelper.getProcessCount(ProcessBuilderHelper.java:90)
+```
+
+This occurs if you are on a linux system and `ps` is not installed. Sometimes, repeating your workload might end up in starting too many subprocesses, which in turn might cause your system to run out of PIDs and therefore to crash. To help you debugging this problem, Peass prints the count of running processes before every run. If you do not need this feature, just ignore the message. If you need this feature, please install `ps` (e.g. `sudo apt install procps`).
+
 # Measurement Executes my Test Unsuccessfully
 
 In order for measurement to be executable correctly, Peass needs a repeatable workload. By default, Peass executes `@BeforeClass` / `@BeforeAll` once, then executes `@Before`, your test case, `@After` (repeated), and then once `@AfterClass` / `@AfterAll`. If you want to execute `@BeforeClass` / `@BeforeAll` / `@AfterClass` / `@AfterAll` also repeated, set `executeBeforeClassInMeasurement` to true.
