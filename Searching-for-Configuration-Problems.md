@@ -12,7 +12,9 @@ If your regression test selection contains output like
 11:05:40.641 [org.jenkinsci.plugins.workflow.steps.SynchronousNonBlockingStepExecution [#3]] DEBUG de.dagere.peass.execution.utils.TestExecutor:118 - Killing: de.hbt.fwr.entryways.EnterWaysCacheOrGetterIntegrationTest
 ```
 
-it is very likely that your test just takes too much time (potentially if executed with instrumentation). If this happens, consider 
+it is very likely that your test just takes too much time (potentially if executed with instrumentation). Also, your test might contain the output `--- Starting execution  1/1 ---` but not the stopping output (if `redirectToNull: false, showStart: true` are set). 
+
+If this happens, consider 
 * increasing `timeout` in your pipeline configuration or
 * setting `onlyOneTraceRecoding` to true.
 
