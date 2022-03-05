@@ -80,3 +80,7 @@ This occurs if you are on a linux system and `ps` is not installed. Sometimes, r
 # Measurement Executes my Test Unsuccessfully
 
 In order for measurement to be executable correctly, Peass needs a repeatable workload. By default, Peass executes `@BeforeClass` / `@BeforeAll` once, then executes `@Before`, your test case, `@After` (repeated), and then once `@AfterClass` / `@AfterAll`. If you want to execute `@BeforeClass` / `@BeforeAll` / `@AfterClass` / `@AfterAll` also repeated, set `executeBeforeClassInMeasurement` to true.
+
+# Too Many Used PIDs
+
+The operating system limits the count of process ids that can be used. If your test processes spawn subprocesses that are not cleaned up, this might result in the system failing to start new processes. This in term will harm the stability of your system and make performance measurement results unusable. If you see this problem, try to increase the count of usable PIDs using e.g. `sysctl -w  kernel.pid_max=4194303`.
