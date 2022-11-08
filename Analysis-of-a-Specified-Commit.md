@@ -16,15 +16,15 @@ To execute the regression test selection, execute
 
 `./peass select -folder ../projects/commons-fileupload -startcommit fdf011a5f9a15826771b19cdd6795b247b0bc3e4 -endcommit 4ed6e923cb2033272fcb993978d69e325990a5aa`
 
-This is likely to take some time. Afterwards, the file `results/execute_$project.json` will create all test methods that should be measured.
+This is likely to take some time. Afterwards, the file `results/traceTestSelection_$project.json` will create all test methods that should be measured.
 
 # Measurement
 
 To measure the performance of the tests in your commit, call
 
-`./peass measure -executionfile results/execute_$project.json -folder ../projects/commons-fileupload -iterations 5 -warmup 5 -repetitions 10000 -vms 30`
+`./peass measure -executionFile results/traceTestSelection_$project.json -folder ../projects/commons-fileupload -iterations 5 -warmup 5 -repetitions 10000 -vms 30`
 
-with setting the right folder and the right executionfile name for your use case.
+with setting the right folder and the right executionFile name for your use case.
 
 For choosing the right parameters, see [Configuration-of-Measurement-Processes](https://github.com/DaGeRe/peass/wiki/Configuration-of-Measurement-Processes). Note that there should be less or ideally no load on the same system, since parallel processes might influence the performance of your measurement. This process may take several hours (especially if configured inefficiently).
 
@@ -32,7 +32,7 @@ If you only want to measure on test, you can add `-test $testcase`, in our examp
 
 To identify performance changes, call
 
-`./peass getchanges -data ../projects/commons-fileupload_peass/ -executionfile results/execute_$project.json`
+`./peass getchanges -data ../projects/commons-fileupload_peass/ -executionFile results/traceTestSelection_$project.json`
 
 This will create a file named `results/changes_$project.json`, which tells you which performance change have been measured in the current commit. 
 
@@ -40,9 +40,9 @@ This will create a file named `results/changes_$project.json`, which tells you w
 
 If you want to examine the root cause of the performance change, call
 
-`./peass searchcause -iterations 5 -warmup 5 -repetitions 10000 -vms 30 -commit 4ed6e923cb2033272fcb993978d69e325990a5aa -test org.apache.commons.fileupload.ServletFileUploadTest#testFileUpload -folder ../projects/commons-fileupload -executionfile results/execute_$project.json`
+`./peass searchcause -iterations 5 -warmup 5 -repetitions 10000 -vms 30 -commit 4ed6e923cb2033272fcb993978d69e325990a5aa -test org.apache.commons.fileupload.ServletFileUploadTest#testFileUpload -folder ../projects/commons-fileupload -executionFile results/traceTestSelection_$project.json`
 
-with your commit, test, folder and executionfile. Afterwards, you'll find a measurement tree in a folder named like your project folder and `_peass` as suffix (in our example `../projects/commons-fileupload_peass`) in `rca/tree/` and the commit and testcase name. Note that this process may take several hours to days (especially if configured inefficiently).
+with your commit, test, folder and executionFile. Afterwards, you'll find a measurement tree in a folder named like your project folder and `_peass` as suffix (in our example `../projects/commons-fileupload_peass`) in `rca/tree/` and the commit and testcase name. Note that this process may take several hours to days (especially if configured inefficiently).
 
 To visualize this measurement results, call 
 
